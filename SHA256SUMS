@@ -1,0 +1,8 @@
+3131783d82f971e1a661deab7c0888410a6cdf225968b5a0989816e70a1878c6  ./.gitattributes
+fa75dbed7547bcf07a36fcd63bea43b4ae760245b2d76faff4dff589da3e013f  ./.gitignore
+cb17c77136caca69023129e120f7659c6ae1696f4d7008b623294759cdc1baf9  ./CITATION.cff
+bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
+49e10c6442cae9b6b4604abb3428dd49122527c8ab2782d5ed52a92c20a90067  ./README.md
+e06622067411dd5ae2b34234b52ca1a17f3041f16fc679068eba2592afa55807  ./papers/universal-probes-of-finite-modules/PROOF-AUDIT.md
+83ec49953f5f42b59a2c9326249093be2c7cd5faa596b678454073d8e80710d0  ./papers/universal-probes-of-finite-modules/Universal-Probes-of-Finite-Modules.pdf
+06d5f418239fe0b72784adc57523d4fc65d8438d20476649a9d5aed9dfa25d53  ./papers/universal-probes-of-finite-modules/Universal-Probes-of-Finite-Modules.tex
