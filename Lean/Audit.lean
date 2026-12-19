@@ -1,0 +1,10 @@
+module
+
+import UniversalProbesOfFiniteModules
+
+#print axioms UniversalProbesOfFiniteModules.universal_gorenstein_fraction
+#print axioms UniversalProbesOfFiniteModules.c_probe_pos
+#print axioms UniversalProbesOfFiniteModules.directional_holder_lower_bound
+#print axioms UniversalProbesOfFiniteModules.cone_crossing_integral_eq_min
+#print axioms UniversalProbesOfFiniteModules.universal_probe_cone_bound
+#print axioms UniversalProbesOfFiniteModules.crossing_point_unique

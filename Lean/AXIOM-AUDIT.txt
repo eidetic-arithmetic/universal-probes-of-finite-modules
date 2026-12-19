@@ -1,0 +1,11 @@
+Lean 4.36.0 / Mathlib v4.36.0
+Build passed; leanchecker replay passed.
+
+'UniversalProbesOfFiniteModules.universal_gorenstein_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProbesOfFiniteModules.c_probe_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProbesOfFiniteModules.directional_holder_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProbesOfFiniteModules.cone_crossing_integral_eq_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProbesOfFiniteModules.universal_probe_cone_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalProbesOfFiniteModules.crossing_point_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Six declarations audited. No nonstandard axioms.

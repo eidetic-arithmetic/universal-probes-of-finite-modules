@@ -2,7 +2,15 @@
 fa75dbed7547bcf07a36fcd63bea43b4ae760245b2d76faff4dff589da3e013f  ./.gitignore
 cb17c77136caca69023129e120f7659c6ae1696f4d7008b623294759cdc1baf9  ./CITATION.cff
 bb7d48e18913bed2135b322c23d8a012304ff4dbfb4e268cb1e141bb3710fe48  ./LICENSE
-49e10c6442cae9b6b4604abb3428dd49122527c8ab2782d5ed52a92c20a90067  ./README.md
-e06622067411dd5ae2b34234b52ca1a17f3041f16fc679068eba2592afa55807  ./papers/universal-probes-of-finite-modules/PROOF-AUDIT.md
+ca9879b659362372ea1c36945efe3fa87e3198c2396c6a03077e78015c82cde5  ./Lean/AXIOM-AUDIT.txt
+07e8c7bd45c0c389206691b5a769deaa33c0c305ed30533749c5487efa9b7c59  ./Lean/Audit.lean
+df13d0e55d3c3bd0c3cd416d7d7a3f51dc7c1b7cd50d08d1d8cd4abd89515dea  ./Lean/README.md
+4f1c8c36770642c8d025942ead46f57ef1492260a1acb69102490f85acd193b0  ./Lean/UniversalProbesOfFiniteModules.lean
+7c67db74e1a6126fb409fe1532539a970c3887912035a5787a134a4ebff032d6  ./Lean/lake-manifest.json
+7c4cffbec8d5662d3bec96c1b9f45c20c7e843d919699e5987824db437bc0e76  ./Lean/lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
+03d1c40f4efb0f25d304e4a505473db99eed2f2344d38f253f4f0291182cafbf  ./Lean/verify.sh
+df2608d08c5b336c803b41876198029bb9e1aa294eccc58f5bc713c0139270dc  ./README.md
+5e5045545d9153d65b8327ce07bce7376af89b6827dffddd4784dc00fcc0472b  ./papers/universal-probes-of-finite-modules/PROOF-AUDIT.md
 83ec49953f5f42b59a2c9326249093be2c7cd5faa596b678454073d8e80710d0  ./papers/universal-probes-of-finite-modules/Universal-Probes-of-Finite-Modules.pdf
 06d5f418239fe0b72784adc57523d4fc65d8438d20476649a9d5aed9dfa25d53  ./papers/universal-probes-of-finite-modules/Universal-Probes-of-Finite-Modules.tex

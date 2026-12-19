@@ -2,7 +2,7 @@
 
 Numbers refer to the compiled paper `Universal-Probes-of-Finite-Modules.pdf`.
 
-- **[L]** Checked in Lean 4.36.0 (none yet; formalization is tracked in `BACKLOG.md`).
+- **[L]** Checked in Lean 4.36.0. Applied only to the analytic statements listed explicitly below.
 - **[C]** Cited classical theorem from external literature.
 - **[W]** Written in the paper only.
 
@@ -12,7 +12,7 @@ Numbers refer to the compiled paper `Universal-Probes-of-Finite-Modules.pdf`.
 | --- | --- | --- |
 | Lemma 2.1 (Flat dilation reduction) | [W] | Written proof using standard Gröbner deformation ([Eisenbud1995]) and $M^r$-cube grid dilation over $\bar{k}[t]$. |
 | Lemma 3.1 (Cone-wise Hankel rescaling) | [W] | Written proof via characteristic-free incidence-variety rank count and block-diagonal specialization. |
-| Proposition 3.2 (Directional lower bound) | [W] | Written proof via radial Jacobian, cone lattice counts, $\ell^r$ triangle inequality, and Hölder's inequality. |
+| Proposition 3.2 (Directional lower bound) | [W] full statement; [L] analytic ingredients | Lean checks the pointwise Hölder–Minkowski inequality, the unique crossing point, its integral formula and minimizing property, and the finite weighted cone sum. The Hankel-rank comparison and limit are written proofs only. |
 | Corollary 3.3 (Asymptotic component agreement) | [W] | Written proof from the equality conditions of Proposition 3.2. |
 | Theorem 1.1(i) (Generic lower bound $h_A^{\mathrm{gen}}(b) \ge c_{a,b} n$) | [W] | Written proof combining Lemma 2.1 and Proposition 3.2. |
 | Theorem 1.1(iii) (Sharpness up to $O_r(L_a)$) | [W] | Written proof via explicit truncated polynomial quotient with pure $x_1$-power tail (§4). |

@@ -22,12 +22,13 @@ The generic bound is proved by flat Gröbner specialization to a monomial module
 
 ## Formalization status
 
-All results are currently proved on paper only. A Lean 4.36.0 formalization is forthcoming. See [PROOF-AUDIT.md](papers/universal-probes-of-finite-modules/PROOF-AUDIT.md) for the claim-by-claim status.
+The [Lean 4.36.0 package](Lean/README.md) checks the analytic core of Proposition 3.2: the pointwise Hölder–Minkowski inequality, the unique crossing point, its integral formula and minimizing property, and the finite cone-sum lower bound. It does not formalize Hankel rescaling, the passage to the full simplex, or the generic rank theorem. See [PROOF-AUDIT.md](papers/universal-probes-of-finite-modules/PROOF-AUDIT.md) for the claim-by-claim status.
 
 | Paper result | Status |
 | --- | --- |
 | Lemma 2.1 — flat dilation reduction | Paper (`[W]`) |
-| Lemma 3.1, Proposition 3.2, and Corollary 3.3 — cone-wise Hankel rescaling and directional bound | Paper (`[W]`) |
+| Lemma 3.1 and Corollary 3.3 — cone-wise Hankel rescaling and asymptotic agreement | Paper (`[W]`) |
+| Proposition 3.2 — directional lower bound | Lean checks the analytic ingredients; full statement is paper only |
 | Theorem 1.1(i) — generic lower bound $h_A^{\mathrm{gen}}(b) \ge c_{a,b} n$ | Paper (`[W]`) |
 | Theorem 1.1(iii) — explicit monomial sharpness up to $O_r(L_a)$ | Paper (`[W]`) |
 | Theorem 5.1 — quantitative rank descent for $y$-stable balanced pairings over $\mathbb{F}_q$ | Paper (`[W]`) |
@@ -45,6 +46,6 @@ pdflatex -interaction=nonstopmode -halt-on-error Universal-Probes-of-Finite-Modu
 
 ## License
 
-Code and any future Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code and Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.
