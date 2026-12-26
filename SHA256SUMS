@@ -10,7 +10,7 @@ df13d0e55d3c3bd0c3cd416d7d7a3f51dc7c1b7cd50d08d1d8cd4abd89515dea  ./Lean/README.
 7c4cffbec8d5662d3bec96c1b9f45c20c7e843d919699e5987824db437bc0e76  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
 03d1c40f4efb0f25d304e4a505473db99eed2f2344d38f253f4f0291182cafbf  ./Lean/verify.sh
-18017a4259215bf26a0e3f1fba6d35aedfe25f7e3d68cee67657ba8954ae8096  ./README.md
+bfd5610e2f31e8a966e5e5c35b9ebe043d9551960d5d943d061e5fc0422f0470  ./README.md
 5e5045545d9153d65b8327ce07bce7376af89b6827dffddd4784dc00fcc0472b  ./papers/universal-probes-of-finite-modules/PROOF-AUDIT.md
 83ec49953f5f42b59a2c9326249093be2c7cd5faa596b678454073d8e80710d0  ./papers/universal-probes-of-finite-modules/Universal-Probes-of-Finite-Modules.pdf
 06d5f418239fe0b72784adc57523d4fc65d8438d20476649a9d5aed9dfa25d53  ./papers/universal-probes-of-finite-modules/Universal-Probes-of-Finite-Modules.tex

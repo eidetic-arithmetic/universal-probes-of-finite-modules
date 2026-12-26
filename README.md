@@ -56,4 +56,4 @@ Part of the Eidetic Arithmetic release program.
 
 ## Additional dated research continuation(s) — 26 December 2026 UTC
 
-- [Flexible word slots](research-drafts/probe-deadlines/flexible-slots-2026-12-26/README.md): sharpened word-budget extension and balanced field-dependent range. Two exact finite scripts passed.
+- [Flexible word slots](research-drafts/probe-deadlines/flexible-slots-2026-12-26/README.md): sharpened word-budget extension, balanced field-dependent range h≤(q+2)b+2, and two arbitrary-length sufficient tests. Two exact finite scripts passed for the earlier edition; the new written proofs are not independently audited.

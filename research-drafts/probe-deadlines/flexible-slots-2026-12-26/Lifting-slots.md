@@ -12,6 +12,41 @@ than $k$, with $B_0=0$ and $B_\infty$ the eventual span. Slot $k$
 asks for one **actual** such word, the empty word included. All
 chosen rows have to be independent at once.
 
+## Further lifts over small fields
+
+The [additional proofs](Additional-lifts.txt#L1-L161) use exactly
+the extension hypotheses below. Over $\mathbb F_q$ the conclusion
+holds through $L=q+2$ for **any number of earlier probes**.
+Together with the quotient bound below this gives
+$L\le q+\max(2,m)$. The [same balanced-prefix proof](#balanced-budgets)
+now gives $h\le(q+2)b+2$, since each positive budget after the
+first two is at most $q+2$ in that range.
+
+The [key step](Additional-lifts.txt#L91-L132) keeps one escaping
+word combination in a prescribed old slot. A whole translate of
+failures kills the top coefficient of a minor. At the last step,
+[vary the preceding old slot](Additional-lifts.txt#L133-L161)
+and add its representative to the escaping row. The replacements
+span even over the binary field.
+
+There are two further tests without a length cutoff.
+
+* [Small excess](Additional-lifts.txt#L163-L259) suffices when
+  $\dim\sum_i B_{n_i}(a_i)-N\le q-1$. The equality case uses a
+  common initial space recovered by intersecting the possible final
+  spaces.
+* [Invariant quotients](Additional-lifts.txt#L261) can supply
+  independent increments. Partition the old probes along an invariant
+  filtration of $W$. Each group must generate its quotient and admit
+  its prescribed slots there. If $d_i$ is quotient dimension minus
+  the total old budget in that group, it suffices that
+  $m+\sum_i\min(d_i,q-1)\ge L$. With a compatible invariant direct
+  sum of all $H$, including the new quotient, replace $q-1$ by $q$.
+
+The earlier arguments below retain the independent dependence on
+the quotient dimension. The finite replay at the end concerns those
+earlier bounds.
+
 ## The extension theorem
 
 Suppose the earlier probes $a_i$ have feasible budgets $n_i\ge L$

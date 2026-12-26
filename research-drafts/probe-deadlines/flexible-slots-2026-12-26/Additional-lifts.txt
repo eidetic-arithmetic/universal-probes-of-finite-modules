@@ -1,0 +1,345 @@
+Part I. Adding one probe through q+2 slots over every finite field
+==================================================================
+
+Let a finite list of linear operators act on a finite-dimensional row space over
+K. They need not commute. Let B_j(v) be the span of all products v X_w with |w|<j,
+including the empty word when j>0. Put B_0(v)=0 and B_infty(v) equal to the full
+orbit span. For a subspace A write B_j(A) for the sum over v in A, so
+B_j(B_k(v))=B_{j+k-1}(v) when j,k>=1.
+
+Earlier probes a_i have budgets n_i>=L>=1. In each slot (i,k), k=1,...,n_i, one
+actual word of length <k is to be chosen. Assume the old slots are jointly
+feasible, meaning independent choices exist. Write
+   N=sum n_i, W=sum B_infty(a_i), H=W+B_infty(mu).
+Suppose dim H>=N+L. Over K=F_q, if L<=q+2, some x in mu+W admits L slots jointly
+with all the old slots. The old probes are held fixed, although their word choices
+may change. The same proof works for arbitrary L over infinite fields.
+
+Residual rank
+-------------
+
+Put S_J=sum_i B_{J_i}(a_i), where 0<=J_i<=n_i, and |J|=sum J_i. For Y inside H put
+   r(Y)=min_J (dim(S_J+Y)-|J|).
+The independent representatives criterion gives r(0)=0 and says x admits l slots
+exactly when r(B_j(x))>=j for every j<=l. Prefixes suffice because the allowed
+sets grow. We may use linear combinations within individual slots for independence
+tests, since a nonzero minor expands into minors of actual words.
+
+Intersect and add two minimizing spaces. The sum contains the joined old list and
+the sum of the two new spaces, while the intersection contains the met list and
+the intersection. Subtracting the old counts gives submodularity of r, which is
+also monotone. Minimizers for Y are closed under joins and have a largest member
+T(Y). The largest enlargement preserving rank is
+   C(Y)=S_{T(Y)}+Y.
+Indeed every enlargement of the same rank is contained in S_J+Y for some
+minimizing J. Submodularity gives monotonicity of this closure. Applying the same
+intersection and sum argument when Y is contained in Z gives T(Y)<=T(Z), and
+T(C(Y))=T(Y) since every minimizing index for the closure also minimizes for Y. In
+particular containment in C(Y) gives containment of closures and the corresponding
+inequality of indices.
+
+Suppose the largest length attainable in mu+W is t<L. There is at least one
+attainable slot, as C(0) lies in W and r(H)>=L, so mu+W is not contained in C(0).
+With no earlier probes the claim follows from growth of a cyclic span until it
+stabilizes. Call an x attaining t optimal. Its blocking space F=C(B_t(x)) has rank
+t and contains B_{t+1}(x), since the next slot fails. Write T=T(B_t(x)), so dim
+F=|T|+t and F is proper. More generally any candidate y admitting exactly s<=t
+slots has F_y=C(B_s(y)) of rank s containing B_{s+1}(y).
+
+Comparing two probes
+--------------------
+
+For y=x+c a_i with c nonzero, let s be its maximum, use T' for its blocking index,
+put I=T meet T', J=T join T', and h=J_i. The intersection of F and F_y contains
+S_I and also B_{min(h,s)}(y) if T_i=h, or B_{min(h,s)}(x) otherwise. Thus
+   dim(F+F_y)<=|J|+t+max(0,s-h).
+The sum contains S_J+B_t(x)+B_{s+1}(a_i), by subtracting the two probes through
+their blocked windows. Since n_i>=L, feasibility at x gives the lower bound
+|J|+t+max(0,s+1-h). Hence h>=s+1 and equality holds. Thus J minimizes for B_t(x),
+forcing J=T. In particular
+   s<T_i,    F_y contained in F.                                      (1)
+
+By (1), T_i>=1 even if t=1. In general every T_i>=p:=t-1. Otherwise take a nonzero
+minor of the old slots and the first T_i at x. On x+c a_i its degree is at most
+T_i-1 since the new first row can be fixed by subtracting the old first row on
+a_i. By (1) all nonzero scalars are roots, impossible as T_i-1<p-1<=q-1. Over
+infinite fields the finite degree alone suffices.
+
+For each earlier i let p_i be the first length of a word on a_i leaving F,
+possibly infinity. Thus p_i>=T_i, with equality whenever T_i<n_i by maximality of
+T. At least one p_i=T_i is finite, else F=S_T+B_t(x) would be invariant and
+contain all generators of H.
+
+We use this shortening fact at d=t or d=t-1. Suppose B_d(y) is inside F,
+B_{d+1}(y) leaves F, and y admits just s<d slots. Then F_y lies in F. With T' its
+blocking index, every length-s word on y is a combination of shorter words on y
+and words from S_{T'}. Append at most d-s letters and shorten remaining long y
+terms repeatedly. This gives
+   B_{d+1}(y) contained in B_s(y)+sum_i B_{T'_i+d-s}(a_i).
+Thus some earlier j has p_j<=T'_j+d-s-1. This applies also for s=0 by starting
+with y in S_{T'}.
+
+If t=1, take a length-T_i escaping word and its prefix of length T_i-1. More
+generally whenever t>=1 and T_i>=t, the prefix of length T_i-t can be replaced by
+a vector u of B_{T_i-t+1}(a_i) with B_{t+1}(u) leaving F, retaining u as
+representative of old slot (i,T_i-t+1) in an independent list through t at x. This
+avoids two proper linear subspaces, one for escape and one for independence. Then
+x+u admits one slot (its first row can be cleared against u). But B_t(x+u) is in F
+and B_{t+1}(x+u) leaves F, so x+u cannot admit t: its t-closure would equal F and
+the next slot would work. This excludes t=1. Henceforth p=t-1>=1.
+
+An earlier escape forces an optimum
+-----------------------------------
+
+Fix i with finite p_i and k_i=p_i-p+1<=n_i. Let z in B_{k_i}(a_i) have B_t(z)
+leaving F and suppose z can be used as the representative of old slot (i,k_i)
+retaining independence of all N+t rows at x. We show x+z is optimal. Its p-window
+lies in F and its t-window leaves F, so admitting p is enough.
+
+Suppose x+z admits just s<p. The shortening fact at d=p gives an earlier j with
+p_j<=T'_j+p-s-1. It cannot be i or B_{s+1}(z) would lie in S_{T'}, forcing x to
+fail by s+1. Thus k_j=p_j-p+1>=1 and k_j+s<=T'_j<=n_j. The entire translate
+   x+z+A,    A=B_{k_j}(a_j),
+fails by p, since its first s+1 windows lie in F_{x+z}.
+
+Here is the degree saving from that translate. At any v in x+A with a nonzero
+p-slot minor whose old representatives include z and some w in A in another slot,
+take the same minor at v+c z+d w. The total degree in (c,d) is at most p-1<=q-1
+since the new first row can be held fixed by subtracting old rows. At c=1 it
+vanishes for every d. Thus the coefficient of d^{q-1}, independent of c, is zero.
+At c=0 its degree in d is at most q-2, and it is nonzero at d=0. Some nonzero d
+therefore keeps that same test nonzero. Over infinite fields the latter conclusion
+is immediate.
+
+At x choose u in A with B_t(u) leaving F, using u as old representative for
+(j,k_j) while retaining z and the N+t independent rows. This avoids two proper
+subspaces. The observation with w=u gives an optimal v=x+d u, d nonzero, since it
+admits p and its t-window leaves F. If k_j=1 this contradicts (1), since u would
+be a multiple of a_j and T_j<=p_j=p. Thus k_j>=2. Every point of v+B_{k_j-1}(a_j)
+admitting p is optimal by the same escape.
+
+At v we have a nonzero p-slot test retaining z. The mandatory first old row on a_j
+and the observation give v+d' a_j optimal for some nonzero d'. Comparison (1)
+implies T_j(v)>t. Begin with B_t(a_j) inside F_v. If B_h(a_j) is inside F_v for
+t<=h<=p_j, set l=h-t+1<=k_j-1. A spanning set of w in B_l(a_j) can be chosen as
+old representatives for (j,l) retaining z and p-slot independence at v. Only one
+proper linear subspace is excluded. For each w the observation gives some nonzero
+d' making v+d'w optimal. Since B_t(w) lies in F_v, the new t-closure must be F_v
+as well. Subtracting the two blocked windows gives B_{t+1}(w) inside F_v. Spanning
+puts B_{h+1}(a_j) inside F_v. Induction gives B_{p_j+1}(a_j) inside F_v, so B_t(u)
+and then B_t(x) lie in F_v. This forces F=F_v, impossible. This proves the
+assertion on z.
+
+Minimize the first escape and shorten once
+------------------------------------------
+
+No T_i can equal p: in that case z=a_i would be such a retained escape, contrary
+to (1). Hence T_i>=t at every optimum. As above choose u from a length-T_j
+escaping word, retained as an old representative at x, so x+u admits at least one
+and fewer than t slots. The shortening fact at d=t gives some i with
+   p_i<=T'_i+t-s-1<=n_i+t-2,
+since s>=1. Thus k_i=p_i-p+1<=n_i.
+
+Fix this i and now minimize p_i over all optimal x, updating F and p_i
+accordingly. Still t<=p_i and 2<=k_i<=n_i. Take a retained escape z in
+B_{k_i}(a_i) at length p, by avoiding two proper subspaces. Then y=x+z is optimal.
+Its blocking space F_y differs from F and its first escape length on a_i is
+exactly p_i. Minimality gives the lower bound, and any larger value would put
+B_t(z) and hence B_t(x) inside F_y.
+
+Keep z fixed in old slot (i,k_i) and vary the preceding old representative w in
+B_{k_i-1}(a_i), retaining independence through all N+t rows at x. Such w span the
+whole slot space, since only one proper linear subspace is excluded. Replacing z
+by z+w preserves independence by a row operation. Also B_t(w) lies in B_{p_i}(a_i)
+inside both F and F_y. Thus z+w is another retained escape, y+w is optimal, and it
+has the same t-closure F_y. Subtracting the blocked windows gives B_{t+1}(w)
+inside F_y. Spanning puts B_{p_i+1}(a_i) inside F_y, contrary to its first escape
+length. QED.
+
+Consequently the balanced result holds through h<=(q+2)b+2 by the greedy
+invariant-prefix order of probe-deadlines.tex and the unrestricted first two
+probes there. See also the balanced budgets argument in Lifting-slots.md.
+
+Part II. No window bound when the earlier excess is at most q−1
+===============================================================
+
+Use the notation of Part I. Assume earlier probes a_i admit all n_i slots, n_i>=L,
+and h=dim H>=N+L, with H=W+B_infty(mu). Put S=S_n, d=dim S-N. Over F_q, if d<=q-1
+then some x in mu+W admits all L slots with the earlier probes fixed. In
+particular this applies over F_2 when the earlier raw span has even one more
+dimension than the number of earlier slots.
+
+A determinant fact. Take independent formal linear combinations within each
+earlier slot over a rational function field E, and write R for their N-dimensional
+span. For any rational subspace Y one has dim((R+Y)/R)=r(Y). Indeed, modulo Y, the
+maximum rank of earlier representatives is N+min_j(dim(S_j+Y)-dim Y-|j|), by the
+independent representatives criterion with dummy rows (add the minimum number of
+common independent dummy coordinates before requiring all representatives to be
+independent). Generic coefficients attain this along with full original rank.
+Similarly, the maximum rank of k representatives from the windows of a candidate
+x, modulo S, is min_{0<=l<=k}(k-l+dim((S+B_l(x))/S)). All generic choices test
+ranks only.
+
+Work modulo R. A nonzero k-slot minor at x, using independent generic word
+combinations for each new slot, persists as a polynomial of degree at most r(Y)
+for x+c z whenever B_k(z) lies in Y. All changed rows lie in a space of that
+dimension. If a candidate fails through k, every such minor vanishes. We may use
+projected coordinates adapted to subspaces.
+
+Suppose t<L is the maximal number of slots attainable, and x attains t. Use
+F=C(B_t(x)), T=T(B_t(x)). Then F is proper, r(F)=t and B_{t+1}(x) lies in F. By
+(1) in Part I, if T_i<t then all x+c a_i with c nonzero fail by T_i. The
+determinant through T_i then forces r(S_T)>=q-1. If all T_i>=t, some length-T_i
+word on a_i must leave F since otherwise F is invariant. Its prefix v of length
+T_i-t has B_t(v) inside S_T and B_{t+1}(v) leaving F. Every x+c v, c nonzero,
+fails by t, forcing r(S_T)>=q-1 again. Here t=0 cannot arise as r(H)>=1 and W is
+generated by the earlier probes. As r(S_T)<=d<=q-1, equality holds. Thus S lies in
+F by closure, so T=n and d=q-1.
+
+Choose v as above, now using an escaping length-n_i word. Put
+  K_j={z in W:B_j(z) lies in S},  G_j(y)=S+B_j(y).
+Then v lies in K_t. Write k-1 for the largest number of slots admitted by any x+c
+v with c nonzero. Thus 1<=k<=t. All these points fail by k. Fix y=x+c_0 v
+attaining k-1. We claim
+  dim G_k(x)=N+k,    dim G_l(x)>N+l for 0<=l<k.
+For the strict inequalities, equality at l would imply C(B_l(y))=G_l(y)=G_l(x),
+since y admits l and both G_l have rank l. This puts S inside C(B_l(y)).
+Thereafter r(B_j(y))=dim G_j(y)-N=dim G_j(x)-N>=j through t, impossible. For l=0
+use d=q-1>0. If also strict at k, generic representatives through k would have
+rank at least k-d+1 modulo S by the determinant fact. Take a minor nonzero at x
+retaining at least that many coordinates outside S/R. Its degree along c v is at
+most d-1, contradicting q-1 nonzero roots. (If k<d, the degree k already
+suffices.) This proves the claim.
+
+Write G=G_k(x). For any w in x+K_k some w+c v admits k slots. Indeed a k-slot
+minor nonzero at x has degree exactly d=q-1 along v, because of its q-1 roots. The
+leading coefficient for w+c v is unchanged, since the differences from x through k
+lie in S/R of dimension d. This polynomial cannot vanish at all q scalars. The
+normalization by c v preserves every G_j(w) for j<=t. Once the normalized probe
+admits k, its k-closure is exactly G, so its subsequent ranks are dim G_j(w)-N.
+
+For k<=j<=t let D_j be the set of w in x+K_k with dim G_l(w)>=N+l for k<=l<=j. We
+have
+   dim G_j(w)=N+j for every w in D_j,
+   intersection_{w in D_t} G_t(w)=G.
+Here is the growth argument. If G_j(w) is proper and j<t, some addition z in K_j
+gives strict growth at j+1. Otherwise both B_{j+1}(w) and B_{j+1}(K_j) lie in
+G_j(w). The latter contains all length-n_i products on the a_i by cutting a prefix
+of length n_i-j. Thus G_j(w) is invariant and contains all generators, a
+contradiction. This addition preserves every previous G_l through j. Hence any w
+in D_j extends to D_t preserving G_j, growing strictly each time unless already at
+H. Any surplus at j would give one at t, hence t+1 feasible slots by the
+normalization above, impossible.
+
+To prove the intersection statement, fix j<t and w in D_j. Extend it up to D_t and
+normalize by c v to get a probe w' attaining t and preserving G_j. Then F'=G_t(w')
+is its proper closed blocking space, so some length-n_i word on an earlier probe
+leaves F'. Its prefix z of length n_i-j lies in K_j and B_{j+1}(z) leaves F'. Both
+w' and w'+z lie in D_{j+1}. Their G_{j+1} are distinct one-dimensional extensions
+of G_j(w) and intersect in precisely that space. Descend from t to k, where every
+G_k is G. This proves both assertions.
+
+Finally consider the earlier y=x+c_0 v which admits just k-1. Its blocking
+F'=C(B_{k-1}(y)) lies in F, has rank k-1 and contains B_k(y). It cannot contain S
+since then it would contain B_k(x). Append t-k+1 letters to the blocking relation
+and shorten y terms repeatedly as in Part I. Since B_{t+1}(y) leaves F, some
+earlier probe a_j has first escape from F at a length p with
+   n_j<=p<=T'_j+t-k
+where T'=T(B_{k-1}(y)). Thus A=B_{p-t+k}(a_j) lies in S intersect F', so
+r(A)<=d-1. Indeed equality with r(S)=d would put S inside the closed F'.
+
+Take p* minimal among the first escape lengths of this a_j from G_t(w) for w in
+D_t. It is finite and n_j<=p*<=p. The intersection statement gives B_{p*}(a_j)
+inside G. Choose an attaining w, normalize it (retaining G_t(w)), and take the
+prefix u of length p*-t of an escaping word. Then B_t(u) lies in G, B_{t+1}(u)
+leaves G_t(w), and B_k(u) lies in A. Some nonzero c keeps w+c u feasible through k
+by the degree bound d-1. Every G_j through k is unchanged since B_k(u) lies in S.
+All subsequent G_j through t are unchanged as well, since B_t(u) lies in their
+shared G_k. Hence w+c u admits t and its t-closure is G_t(w), but its next window
+leaves that space. This contradiction proves the claim.
+
+Part III. Adding one probe using many invariant quotients
+=========================================================
+
+Use the notation of Part I. Set m=dim(H/W). Suppose W has an invariant filtration
+  0=W_0 < W_1 < ... < W_r=W
+and the earlier probes are partitioned into r lists. Each list lies in W_i, its
+image generates W_i/W_{i-1}, and in that quotient its prescribed n_a>=L slots are
+jointly feasible. Let N_i denote their total in the list and
+d_i=dim(W_i/W_{i-1})-N_i. Over F_q the new probe can be added for arbitrary L if
+  m + sum_i min(d_i,q-1) >= L.
+For an invariant direct sum splitting all of H, with old probes contained in their
+respective summands the q-1 can be replaced by q. No commutativity is required.
+For instance, over the binary field one independent excess dimension in each of
+L-m successive invariant quotients suffices, no matter how large L is. The systems
+and actual lifts can be completely inhomogeneous.
+
+Here is the ingredient. On a single such quotient M generated by old probes a with
+budgets n_a, old total N, let P_j be the free vector space on words of length <j,
+j<=L, and take ANY subspace C of P_j of codimension l<=j. Let e=j-l<=dim M-N. Then
+over an infinite extension, for a generic x in M and generic old representatives
+spanning R, the rows xP, P in C, have rank at least e modulo R. For this statement
+the old columns need not be held simultaneously generic across all quotients. It
+is a rank calculation. It also holds for an affine family xP+b(P) with any fixed
+linear map b:C->M. Fix C and b over any coefficient field extension before
+adjoining the generic coordinates of x.
+
+Proof. For each old multi-index J, write S_J for its joint window. For generic x
+put B=S_J+{xP+b(P): P in C}, r=dim B-dim S_J. Suppose dim B<|J|+e. At the generic
+point let C' be the kernel of P -> xP+b(P) modulo S_J on C. Every P in C' maps all
+of M into B. Indeed differentiate the relation xP+b(P) in S_J with respect to a
+coordinate of x, including the dependence of the coefficients of P on x via
+rational functions. The result puts that coordinate vector times P in B. This is
+formal differentiation and works in every characteristic.
+
+Thus the dimension of the space of word maps from M to M/B of length <j is at most
+l+r<j, since dim S_J>=|J|. Consequently those spaces already stabilize forever.
+Prepending a letter means precomposing the maps before projection, so a single
+equality between consecutive windows persists. If their eventual dimension is u<j,
+their dimension through length <v is at least min(v,u). Evaluation on old probe a
+annihilates this entire space through v=J_a. Hence the cyclic span of a projects
+to at most max(0,u-J_a)<=n_a-J_a dimensions in M/B. Summing gives dim M-dim
+B<=N-|J|, contrary to dim M>=N+e. This establishes every required inequality. The
+independent representatives criterion, or the rank formula in Part II, gives the
+assertion for generic R.
+
+Start in H/W with m rows if m<L (otherwise the original quotient already
+suffices). Think of these as m linear functionals on H/W whose values on the word
+window at mu are independent at length m and whose restrictions to every shorter
+window give full requested rank. They exist by choosing one independent actual row
+at each slot, extending to a basis, and taking its dual. Pull them back to H.
+Descend the filtration i=r,...,1. Suppose l functional rows have been paid for,
+annihilate W_i and the chosen old representatives in higher quotients, and give
+their full l ranks on the word space P_l at the current probe y, with all
+preceding prefix ranks. Changes of y by W_i cannot disturb them. Put
+d=min(d_i,q-1,L-l). We can add d independent observations from this quotient as
+follows.
+
+In H/W_{i-1} project along the already chosen old representatives from higher
+blocks and some chosen complement onto M=W_i/W_{i-1}. This is possible by
+independence of the higher old representatives modulo W_i. Vary y by x in M,
+lifting however desired. At each prefix j=l+1,...,l+d, restrict word combinations
+to the kernel C of the l preceding observations on P_j. This has codimension
+exactly l. The projected values are xP+b(P) with a fixed linear b, so the
+ingredient gives rank j-l modulo generic new old representatives in M,
+simultaneously at all these prefixes. This means that in addition to those old
+representatives one can take a single row from each of the d nested sets of such
+projected values with P in C for its particular prefix. The resulting determinant
+minor has degree at most one in each old-slot vector and total degree at most d in
+x. The independent word-combination coefficients can likewise be specialized over
+the base field as their individual degrees are at most one. For d<=q-1 the grid
+identity therefore gives base-field choices with the same independence. For an
+invariant direct sum choose only x in the next summand, with initial mu changed
+within mu+W so that b=0 on each direct summand (take an invariant complement for
+the initial quotient if m>0). Then homogeneity permits d=q instead. Without such a
+complement retain q-1 for that affine step.
+
+Take d dual functionals on M vanishing on its selected old representatives and
+distinguishing the new d rows, and pull them back by the projection. They
+annihilate W_{i-1}. Together with the preceding l observations these have the
+desired nested rank through l+d. Previous old representatives stay fixed. Iterate.
+At the end these L functional rows annihilate N independent old rows and give the
+required ranks through every prefix at the new probe. The actual independent words
+follow by Rado. The old rows used in a rank test may themselves be linear
+combinations. Independent actual representatives for all slots follow by
+multilinearity or Rado.

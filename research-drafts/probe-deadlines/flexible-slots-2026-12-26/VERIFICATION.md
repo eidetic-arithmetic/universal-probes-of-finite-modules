@@ -1,5 +1,7 @@
 # Verification receipt — 26 December 2026 UTC
 
+**Scope of this prior replay:** the tests below were executed for the earlier edition, before the 03:08:36 UTC extended lifting arguments. Both checkers are unchanged. The new universal bounds in `Additional-lifts.txt` were not independently audited or freshly replayed.
+
 Fresh checks ran from exact supplied source, loaded in memory because the execution environment is read-only. No files in the source were edited. Results below distinguish exact arithmetic assertions from numerical diagnostics in the original scripts. Additional scripts not listed here were preserved but not freshly run. No full specialist proof audit, new Lean replay, or new PDF build.
 
 ## flexible_words.py — exit 0
