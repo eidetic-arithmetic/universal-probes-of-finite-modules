@@ -1,0 +1,4 @@
+path_in_release	source_snapshot	source_path	git_blob	sha256	bytes
+noise-on-a-chain.md	819a4e54b78d9cece8a2a90b58d3def70abfb1c3	ops/repo-map-2026-12/program-census/noise-on-a-chain.md	d33791add889385cb96f947605f244f05f5f7dce	291fb50f503951d9f70c810b9cbbb7ada257e29cde8c6da51575e6adbb8b8863	24306
+noise-on-a-chain.pdf	819a4e54b78d9cece8a2a90b58d3def70abfb1c3	ops/repo-map-2026-12/program-census/noise-on-a-chain.pdf	1b8b7f5823901f3b41eae93f02862c15155d8feb	eb69f3e8a82c6926dcbd571eececfe0e34b989f9ccbc41487c36760de3b6c4f9	178226
+check_chain.py	819a4e54b78d9cece8a2a90b58d3def70abfb1c3	ops/repo-map-2026-12/program-census/check_chain.py	06724ecfdad8746db18e0258d9eb61d2c140b9b1	798f25d1a986eb965ca39bb131d88ff4727bb53c4a002168cda5aadd37d2784e	3567

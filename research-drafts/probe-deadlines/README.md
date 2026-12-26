@@ -17,3 +17,5 @@ Four supplied checkers freshly passed using the original source with only in-mem
 ## New continuation — 26 December 2026 UTC
 
 [Flexible word slots](flexible-slots-2026-12-26/README.md): one actual word per slot, short-lift extensions keeping earlier probes fixed while their words can change, now with balanced budgets through h≤(q+2)b+2 and two arbitrary-length sufficient tests.
+
+[Gaussian noise with reused probes](noise-on-a-chain-2026-12-26/README.md): sharp small-singular-value tail of fixed-operator full-window observation, separate from the exact observation deadline itself.

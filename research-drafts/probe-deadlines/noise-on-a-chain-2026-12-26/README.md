@@ -1,0 +1,11 @@
+# What is the price of using the same probe again?
+
+**Research draft released December 26, 2026 (UTC).** Original result committed December 26 at 18:36:19 UTC (Math `44f78b3d2e`), source snapshot `819a4e54b78d9cece8a2a90b58d3def70abfb1c3`. [Original PDF](noise-on-a-chain.pdf) · [Written proof](noise-on-a-chain.md) · [Exact checker](check_chain.py) · [Verification](VERIFICATION.md) · [Source identities](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS).
+
+For a fixed real or complex nilpotent chain experiment, draw b Gaussian probes once and reuse them at all dates. If there are r Jordan chains and the shortest length is s, let β=1 over the reals and 2 over the complex numbers. For b<r, recovery fails identically; for b≥r, the manuscript derives a sharp small-singular-value probability of order ε^(β(b−r+1/s)), with one logarithm exactly when there is a unique chain of length one and at least one longer chain. The pseudoinverse then has the corresponding sharp amplification-moment threshold.
+
+For any fixed linear operator, apply the result separately to each Jordan primary component, using the full window through one less than the minimal-polynomial degree. The least exponent over the components governs, with a logarithm if a minimizing component has the exceptional shape. This is not uniform as eigenvalues approach one another and does not determine the noise tail at the earlier first-full-rank deadline.
+
+The core proof uses tube integration, a triangular fractional change of coordinates on polynomial graphs, a determinant identity, and the exact exponent count on rooted generation profiles. It is a written draft, not a new Lean theorem or independently audited probability proof. The cited deadline and sensor context has the same exact source identities as the already public [deadline paper](../probe-deadlines.tex) and [shared sensor note](../dependencies/stability.md). Original local/private navigation references are retained as provenance, not bundled research-management material. No priority claim is made.
+
+Fresh execution of the entire exact checker passed all 110 real/complex rotation, covariance, support and Jacobian cases and all 8,192 generation profiles. See verification scope.

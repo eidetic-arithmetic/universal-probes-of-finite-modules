@@ -57,3 +57,5 @@ Part of the Eidetic Arithmetic release program.
 ## Additional dated research continuation(s) — 26 December 2026 UTC
 
 - [Flexible word slots](research-drafts/probe-deadlines/flexible-slots-2026-12-26/README.md): sharpened word-budget extension, balanced field-dependent range h≤(q+2)b+2, and two arbitrary-length sufficient tests. Two exact finite scripts passed for the earlier edition; the new written proofs are not independently audited.
+
+- [Gaussian noise when a probe is reused](research-drafts/probe-deadlines/noise-on-a-chain-2026-12-26/README.md): sharp small-ball powers for all fixed linear operations using all necessary powers, including a logarithmic exception with one short chain. Research draft with all 110 exact rotation/covariance cases and 8,192 exponent checks.
