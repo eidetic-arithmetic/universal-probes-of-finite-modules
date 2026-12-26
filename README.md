@@ -44,6 +44,10 @@ pdflatex -interaction=nonstopmode -halt-on-error Universal-Probes-of-Finite-Modu
 pdflatex -interaction=nonstopmode -halt-on-error Universal-Probes-of-Finite-Modules.tex
 ```
 
+## Research drafts
+
+- [How soon can universal probes see?](research-drafts/probe-deadlines/README.md): sharp observation deadlines over arbitrary fields and operations, one tuple achieving every universal deadline simultaneously, exact unequal-window formula for a single operator, and finite-field incompatible maxima and exact-date obstructions. Written draft dated December 26 with fresh exact finite-field checks and bounded scope; no new Lean theorem.
+
 ## License
 
 Code and Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,756 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\LL}{\boldsymbol\ell}
+\begin{document}
+\papertitle{How soon can universal probes see?}{Probes with deadlines}{RECOVERY}
+
+\noindent\textbf{Abstract.}
+A probe on a vector space can be reused after every word of fewer
+than $\ell$ linear operations. If $b$ probes can eventually see
+$h$ dimensions, we can choose $b$ probes that see at least
+$\min(h,b\ell)$ at all deadlines while retaining all $h$ eventual
+dimensions. This holds over every field, even for noncommuting
+operations. We give the sharp bound for unequal windows, an exact
+formula for one operator and a finite-field estimate for random
+probes. The same ranks count sufficient records and give the minimax
+value of adaptive linear recovery on the full space.
+
+\heading{A budget for each probe}
+
+Let $V$ have dimension $n$ over a field $k$. Fix a finite family
+of endomorphisms $X_i$. A word $w$ denotes a product $X_w$,
+including $X_\varnothing=I$. For $\lambda\in V^*$ put
+\[
+ B_\ell(\lambda)=\Span\{\lambda X_w:|w|<\ell\},\qquad
+ B_\infty(\lambda)=\bigcup_{\ell\ge1}B_\ell(\lambda).
+\]
+A window of size $\ell$ includes the initial reading and up to
+$\ell-1$ further steps. We may branch from the same input. We do
+not require the products to occur on one trajectory. Equivalently
+we can form all linear combinations of the allowed products.
+For a tuple of probes and a list $\LL=(\ell_1,\ldots,\ell_b)$ let
+\[
+ h_{\LL}(\lambda)=\dim\sum_{i=1}^b B_{\ell_i}(\lambda_i),
+ \qquad H(\LL)=\max_{\lambda\in(V^*)^b}h_{\LL}(\lambda).
+\]
+Use $h_\ell,H_b(\ell)$ for equal windows, and $h_\infty,H_b(\infty)$
+for the complete experiment. Unless specified, maxima are over the
+given field. An increasing sequence of word spans stabilizes as soon
+as one step adds nothing. In particular $\ell=n$ suffices if $n>0$.
+
+\begin{theorem}[Sharp deadlines]\label{equal}
+Write $h=H_b(\infty)$, $b\ge1$. Then
+\[
+                        H_b(\ell)\ge \min(h,b\ell).
+\]
+More precisely, any given tuple can be replaced, preserving its
+entire eventual span, so that this bound holds with $h$ the
+dimension of that span. For a single operator there is equality.
+Thus the worst window for obtaining the entire possible record
+is $\lceil h/b\rceil$, counting the initial reading.
+\end{theorem}
+
+One tuple works simultaneously at all equal deadlines, even over
+the smallest field. The constructive proof is in
+Theorem~\ref{simultaneous}. By contrast, over an infinite field
+one can even maximize each rank simultaneously by intersecting
+finitely many nonempty open sets.
+
+\begin{theorem}[Unequal windows]\label{mixed}
+Suppose $\ell_1\ge\cdots\ge\ell_b\ge0$. Write $h=bu+v$ with
+$0\le v<b$ and $s_i=u+\mathbf 1_{i\le v}$. With $h=H_b(\infty)$,
+\begin{equation}\label{worst}
+ H(\LL)\ \ge\ \min_{0\le j\le b}
+ \left(\sum_{i\le j}s_i+\sum_{i>j}\ell_i\right).
+\end{equation}
+This is the sharp universal bound at given $h,b,\LL$.
+For one operator on $V^*$ let $d_1\ge d_2\ge\cdots$ be the degrees
+of its invariant factors, padded by zeros, in reverse divisibility
+order. Then
+\begin{equation}\label{exact}
+ H(\LL)=\min_{0\le j\le b}
+ \left(\sum_{i\le j}d_i+\sum_{i>j}\ell_i\right).
+\end{equation}
+\end{theorem}
+
+For instance, two nilpotent chains of lengths six and two can be
+read in two windows of four. Add to the head of the shorter chain
+the third vector in the longer chain. Its last two readings now
+supply the missing fifth and sixth vectors. Assigning each probe
+to one chain in isolation would lose two dimensions.
+
+\heading{Lift a probe without changing its eventual contribution}
+
+Given $\mu_1,\dots,\mu_b$ put $W_0=0$,
+$W_j=\sum_{i\le j}B_\infty(\mu_i)$ and $w_j=\dim W_j$.
+All these spaces are invariant under right multiplication.
+
+\begin{lemma}[Prescribed flag]\label{flag}
+There are $\lambda_j\in\mu_j+W_{j-1}$ such that, simultaneously
+for every $j$,
+\begin{equation}\label{rec}
+ a_j:=\dim\sum_{i\le j}B_{\ell_i}(\lambda_i)
+                \ \ge\ \min(w_j,a_{j-1}+\ell_j),\qquad a_0=0.
+\end{equation}
+In particular the eventual spans of all prefixes are preserved.
+\end{lemma}
+\begin{proof}
+Proceed in order. Put $W=W_{j-1}$, $L=\ell_j$, $m=w_j-w_{j-1}$,
+and let $D\subseteq W$ be the previous observed space,
+of dimension $a=a_{j-1}$. Modulo $W$ the new probe generates
+a cyclic space of dimension $m$. It adds at least $\min(L,m)$
+dimensions by the no-stagnation observation. This settles $m\ge L$.
+
+Suppose $m<L$. Work on the dual $W_j^*$, so that the operations on
+$W_j$ induce operations on its dual, and restriction to $W^*$ respects
+all products. In $D^\perp\subset W_j^*$ choose a subspace $U$ of
+dimension $d=\min(w_j-a,L)$ containing $W^\perp$ of dimension $m$.
+It suffices to find $z\in W$ for which the readings of $\mu_j+z$
+separate $U$ from zero. All nonzero elements of $W^\perp$ are
+already separated by the quotient calculation.
+
+For $x\in U$ let $y=x|_W$. If $y\ne0$ then
+\begin{equation}\label{growth}
+                    \dim\Span\{X_w y: |w|<L\}\ge L.
+\end{equation}
+Indeed, a smaller dimension would force stabilization by this
+window. Each earlier $\lambda_i$ vanishes on these vectors
+since $\ell_i\ge L$ and $x$ kills $D$. It would therefore vanish
+on the entire orbit. But all the earlier probes together generate
+$W$, forcing $y=0$.
+
+Consequently the condition $x(B_L(\mu_j+z))=0$ is either inconsistent
+or imposes at least $L$ independent affine conditions on $z$.
+Over $\F_q$ the fraction of bad lifts is bounded by
+\begin{equation}\label{liftprob}
+              \frac{q^d-q^m}{q-1}\,q^{-L}<1
+\end{equation}
+by counting projective directions. Over an algebraic closure the
+incidence has dimension at most
+$\dim W-L+d-1<\dim W$. To see this, stratify by a choice of
+nonzero minor and solve for $L$ coordinates of $z$ on each chart.
+The growth argument is unchanged after extension of scalars.
+The complement of the bad set therefore contains a nonempty
+open set, which has a rational point over an infinite field.
+This proves \eqref{rec}. The unchanged coset modulo $W$ proves
+the assertion about eventual spans by induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorems \ref{equal} and \ref{mixed}]
+In a tuple giving the desired eventual span, repeatedly select the
+remaining cyclic space giving the largest increase. These increases
+are nonincreasing since enlarging the ambient sum can only decrease
+a marginal dimension. Their sum is $h$. Thus
+$w_j\ge\sum_{i\le j}s_i$. Indeed if the partial sum were smaller,
+the $j$th term would be at most $u$ and all the remaining terms
+at most $u$, contradicting the total.
+Iterating \eqref{rec} gives \eqref{worst}.
+For equal windows the partial sums of $s_i-\ell$ are concave in
+the index, so the minimum is at one of the endpoints.
+
+For one operator, the largest dimension generated by $j$ vectors
+is $\sum_{i\le j}d_i$. Here is the upper bound over any field.
+On a primary part for an irreducible $f$ of degree $e$ with
+block lengths $r_1\ge r_2\ge\cdots$, let $M$ be the submodule
+generated by the $j$ projections. The successive quotients
+$M[f^a]/M[f^{a-1}]$ of kernels have dimension over $k[x]/(f)$
+at most both $j$ and $\#\{i:r_i\ge a\}$. The former follows
+from the cyclic decomposition of $M$ and the generator bound
+modulo $f$, the latter from inclusion in the ambient filtration.
+Summing gives at most $e\sum_{i\le j}r_i$ dimensions over $k$.
+Sum over $f$ to obtain the invariant-factor bound. Taking the
+heads of the largest cyclic summands attains it for every prefix.
+Apply Lemma~\ref{flag} to those heads to get \eqref{exact} from
+below. For the converse the first $j$ probes cannot exceed their
+eventual bound, and each remaining one supplies at most $\ell_i$
+rows. This also proves equality for equal windows.
+
+Finally take nilpotent blocks of sizes $s_i$, omitting zeros.
+If an ambient dimension $n>h$ is specified, then necessarily
+$h\ge b$ and one can add $n-h$ blocks of size one. Equation
+\eqref{exact} proves sharpness.
+\end{proof}
+
+For one operator over \emph{any} field choose the balanced windows
+$\ell_i=s_i$ in \eqref{exact}. The resulting $h$ rows are
+independent, so that one tuple works at all equal deadlines.
+For the related majorization of controllability indices by
+invariant-factor degrees in the real state feedback problem
+see \cite[Thm.~1]{control}. Here the operations are fixed.
+The lifting argument allows additional operators and imposes
+a specified flag of complete spans.
+
+\heading{Counting what a finite field misses}
+
+For $x\in V$ let $d_\ell(x)=\dim\Span\{X_wx:|w|<\ell\}$.
+For uniform independent probes let $K_\ell$ be the annihilator
+of the rows observed by window $\ell$, including at infinity.
+A useful cancellation occurs when one counts mistakes which
+further operations could still remove.
+\begin{theorem}[Delay loss]\label{delay}
+Over $\F_q$,
+\begin{align}
+ \E\big(|K_\ell|-|K_\infty|\big)
+   &=\sum_{x\in V}\big(q^{-b d_\ell(x)}-q^{-b d_\infty(x)}\big)
+       \ \le\ (q^n-1)q^{-b\ell}.\label{incidence}
+\end{align}
+In particular, for integer $s\ge0$,
+\[
+ \Pr\{h_\ell<h_\infty,\ h_\ell\le b\ell-s\}
+                  \le \frac{1-q^{-n}}{1-q^{-1}}\,q^{-s}.
+\]
+Moreover $\E(\min(h_\infty,b\ell)-h_\ell)_+\le 1/(q-1)$.
+\end{theorem}
+
+\begin{proof}
+A fixed $x$ is missed with probability $q^{-bd_\ell(x)}$.
+If $d_\ell(x)<d_\infty(x)$ then $d_\ell(x)\ge\ell$.
+This gives \eqref{incidence}. On the indicated event the difference
+of cardinalities is at least $(1-q^{-1})q^{n-b\ell+s}$.
+For the last claim put $D=(\min(h_\infty,b\ell)-h_\ell)_+$.
+Pointwise
+\[
+  q^{b\ell-n}(|K_\ell|-|K_\infty|)\ge q^D-1\ge(q-1)D .
+\]
+Take expectations.
+\end{proof}
+
+The delay bound need not pay the cost of small-field descent a
+second time. For example, let $V$ be a length-$n$ quotient of
+$k[x_1,\dots,x_r]^a$ supported at the origin, $r\ge2$, with $X_i$
+multiplication by $x_i$. Set
+\[
+ c=(1+(a/b)^{1/(r-1)})^{1-r},\qquad
+ L_a=a^{1/r}n^{1-1/r},\qquad C_r=4\cdot 2^{(r-1)/2}.
+\]
+\begin{corollary}[Universal probes with a degree cutoff]\label{local}
+For translates of degree less than $\ell$ the generic visible
+dimension is at least $\min(cn,b\ell)$. Over $\F_q$ the expectation
+for independent uniform probes is at least
+\[
+                \min(cn,b\ell)-\frac{C_rL_a+1}{q-1}.
+\]
+In either case the worst value over these modules is at most
+$\min(cn+O_r(L_a),b\ell)$.
+Over every field, if $\dim\operatorname{soc}V\le b$, full recovery
+is possible in window $\lceil n/b\rceil$. For larger socle no
+window permits full recovery.
+\end{corollary}
+\begin{proof}
+Theorem~1.1 of \cite{universal} gives the complete generic
+bound $cn$, the expected deficit from generic rank at most
+$C_r L_a/(q-1)$, and monomial examples with upper bound
+$cn+O_r(L_a)$. Apply Theorem~\ref{equal} over the algebraic
+closure. For the expectation use Theorem~\ref{delay} and the
+fact that truncation at $b\ell$ is $1$-Lipschitz.
+For the other upper bound take $k[x_1]/(x_1^n)$ with the other
+variables zero. Every nonzero submodule meets the socle and on
+that socle only the constant terms act. Thus the initial
+restrictions must be jointly injective on it, and that condition
+suffices eventually. Now use Theorem~\ref{equal} over the given field.
+\end{proof}
+
+For an algebra generated by commuting operators the row count
+$b\binom{\ell+r-1}{r}$ can be much larger than the universal
+guarantee. The chain shows why counting formal monomials cannot
+improve the worst deadline. On the regular module of
+$k[x,y]/(x^2,y^2)$ one probe taking the $xy$ coefficient sees
+three dimensions at window two and four at window three. These
+are strict improvements on the chain.
+
+\heading{Choosing before the deadline is known}
+
+Over a finite field the best dimensions at different deadlines can
+be incompatible. This can happen for the regular module of a
+commutative local algebra. In fact the \emph{whole} problem of
+choosing the probes before learning the deadline can contain an
+arbitrary finite matrix of costs.
+
+\begin{theorem}[Prescribed losses]\label{profiles}
+Fix $\F_q$ and $b\ge1$. Put $p=(q^{b+1}-1)/(q-1)$.
+For any table of nonnegative integers $D_{gt}$ with $p$ rows and
+$T$ columns, there is a finite commutative local algebra with
+residue field $\F_q$, with a specified generating list in its
+maximal ideal, and constants $A_t$, such that
+\begin{enumerate}
+\item for each $g$ one tuple of $b$ probes realizes
+$h_{t+1}=A_t-D_{gt}$ at every $1\le t\le T$,
+\item every tuple has $h_{t+1}\le A_t-D_{gt}$ for all these
+$t$ for some \emph{single} $g$.
+\end{enumerate}
+Thus the losses from each deadline's maximum are exactly
+$D_{gt}-\min_jD_{jt}$ on the displayed choices, with all other
+choices dominated. In particular $p$ different tuples can be
+necessary to cover the individual optima.
+\end{theorem}
+
+\begin{proof}
+We construct the dual of the desired module. Take a top space
+$E=k^{b+1}$, one last vector $z$ and a family of disjoint lists of
+private vectors $u_{i,1},\ldots,u_{i,N_i}$ with $N_i\ge1$. Label
+each list by one of the $p$ projective linear forms $L_g$ on $E$,
+using a nonzero representative. For each list use an operator
+\[
+   X_i:v\in E\longmapsto L_g(v)u_{i,1},\qquad
+   u_{i,1}\longmapsto\cdots\longmapsto u_{i,N_i}\longmapsto z
+   \longmapsto0.
+\]
+It kills the other lists. Also take the $b+1$ operators sending
+one top coordinate to $z$ and killing everything else. Products
+of distinct generators vanish, so the operators commute and are
+jointly nilpotent. Their common kernel is $kz$. On dualizing, the
+module modulo the maximal ideal times the module has dimension
+one. A lift of its generator generates the whole module by
+nilpotence. Thus it is a quotient of the polynomial ring by an
+ideal, with the stated support.
+
+Choose $N_i=b r_i$ and put
+$C_g(t)=\#\{i\text{ in group }g:r_i\le t\}$.
+The top components of any $b$ probes are killed by some $L_g$.
+In each list the first $t$ positive powers contribute at most
+$\min(bt,N_i)$ dimensions modulo $z$. In group $g$ they contribute
+at most $\min(bt,N_i-1)$, since the first vector cannot occur.
+Their difference is precisely $\mathbf 1_{r_i\le t}$. Thus
+\begin{equation}\label{list}
+              h_{t+1}\le b+1+\sum_i\min(bt,N_i)-C_g(t).
+\end{equation}
+For equality, choose top components forming a basis of $\ker L_g$.
+These give $b$ independent initial readings modulo all lists and
+$z$, and the extra coordinate operators supply $z$. In each
+list outside group $g$ take a basis of the probe combinations
+in which its label on the top components has values $(1,0,\ldots,0)$.
+Assign these combinations private components
+$0,u_{i,r_i},u_{i,2r_i},\ldots,u_{i,(b-1)r_i}$, respectively.
+Undo this change of basis in this list only. The images under
+powers of $X_i$ read successive disjoint intervals of length
+$r_i$ until the list is exhausted. In group $g$ start at
+$u_{i,1+jr_i}$ for $0\le j<b$. The intervals now cover the tail
+starting at the second vector, with the last interval one shorter.
+The assignments are independent across lists because each positive
+power uses just its own list and the top. This proves equality in
+\eqref{list} simultaneously for all $t\ge1$.
+
+Finally choose integers $a_t$, the same for all groups, so
+$C_g(t)=a_t+D_{gt}$ is nonnegative and nondecreasing from
+$C_g(0)=0$. This is possible successively, one column at a time.
+Use the successive differences as multiplicities of lengths
+$r_i=t$ in group $g$. Taking $A_t=b+1+\sum_i\min(bt,N_i)-a_t$
+gives the result. To require $p$ distinct tuples, use zeros on
+the diagonal and ones elsewhere in a square table.
+\end{proof}
+
+For example, take $b=1$ over $\F_2$ with two lists of length
+two labelled $x$, and one of length one for each of $y,x+y$.
+The algebra has dimension nine. Killing $x$ at the top gives
+six dimensions at window two, at most six eventually. Killing
+either other form gives at most five at window two and allows
+seven eventually. All the choices in the proof are defined over
+the ground field. Over an infinite field simultaneous maximization
+is automatic, so the field hypothesis matters.
+
+\heading{Feedback and the least sufficient record}
+
+The following statements allow arbitrary linear observations,
+including entire probe windows as single measurements.
+They distinguish the cost of learning a hidden input from the
+cost of preserving all the uses of one chosen experiment.
+
+\begin{theorem}[Adaptive readings]\label{adaptive}
+Allow any specified collection of legal finite measurement
+schedules, with a separate linear map on the same input $x\in V$
+at each step. A strategy can choose the next map and stopping
+time from earlier answers, with every resulting schedule legal.
+Assume a fixed schedule in the collection can always be run.
+For a linear target $F$ put
+\[
+ d_*=\min_{\text{legal schedules }S}
+    \dim F\left(\bigcap_{L\in S}\ker L\right).
+\]
+The least worst-case dimension of the remaining affine uncertainty
+about $F(x)$ equals $d_*$, attained by a fixed schedule.
+Over $\F_q$ the largest worst-input probability of including
+$F(x)$ in a list of size at most $m$ with randomization is
+$\min(1,mq^{-d_*})$. In particular for full recovery from probe
+windows the best single-guess probability is $q^{H(\LL)-n}$.
+\end{theorem}
+\begin{proof}
+Fix all coins. At any nonempty leaf every input satisfying the
+linear answers follows the same path, by induction on the answers.
+The fiber is a translate of the displayed intersection. Under
+a uniform input, conditional on this leaf the target is uniform
+on its affine image. This gives both lower bounds on uncertainty
+and the average success upper bound even after mixing coins.
+On a minimizing fixed schedule choose a uniform subset of the
+affine image of the allowed size, or return the whole image.
+Every input has the claimed success.
+\end{proof}
+
+There is a corresponding statement when the deadline is announced
+after the probes have been set. Suppose the selector may use earlier
+\emph{initial} readings to choose later probes. At each deadline
+the loss is the excess dimension left undetermined, relative to the
+best fixed tuple for that deadline. Conditional on the input and
+coins, one tuple was chosen before the deadline. Its loss at all
+deadlines is dominated by one row of the table in
+Theorem~\ref{profiles}, after column minima are subtracted.
+For worst input and deadline, minimizing expected loss therefore
+gives exactly the value of the finite matrix game with those
+entries. Indeed for each fixed input the selector induces one
+mixture over rows. Conversely any mixture can be run independently
+of the input. If later probes can instead be chosen after the
+deadline is announced, each column can be optimized separately.
+
+\begin{proposition}[Exact memory]\label{record}
+Fix probes with a common remaining window $\ell$. A record from
+which one can answer any one later word query exactly must
+distinguish the classes of
+\[
+                       V/K_\ell,\qquad
+ K_\ell=\{x:\lambda_iX_wx=0\quad\forall i,\ |w|<\ell\}.
+\]
+This quotient itself suffices and can be updated after any letter,
+with remaining window $\ell-1$. For unlimited words use $K_\infty$.
+Over $\F_q$ the sharp number of classical states and the sharp
+complex Hilbert dimension for a zero-error quantum record are
+both $q^{h_\ell}$.
+\end{proposition}
+\begin{proof}
+The difference of two inputs belongs to the kernel exactly when
+every legal answer agrees. Since $X_iK_\ell\subseteq K_{\ell-1}$,
+the quotient has the required updates. Choose one representative
+per class. Every pair is perfectly distinguished by at least one
+allowed readout. Its accepting effect $0\le E\le I$ is the identity
+on the support of one state and zero on the other. Thus the
+supports are pairwise orthogonal, even though the readouts
+can differ between pairs. Classical labels and their orthogonal
+encodings attain the bound.
+\end{proof}
+
+On restricted input sets a leaf can cut out much less than a
+whole coset. With noisy readings the mass within the fiber also
+matters. Neither the feedback conclusion nor a conditioning estimate
+follows for such problems from the word rank alone.
+
+\heading{One tuple at all deadlines over every field}
+
+The incompatible optima of Theorem~\ref{profiles} still leave
+one question. Can the user select the deadline after calibration
+and retain the universal guarantee? The answer is yes.
+
+\begin{theorem}[Simultaneous recovery]\label{simultaneous}
+Given $b$ probes with eventual span of dimension $h$, one can
+replace them by a single tuple with the same eventual span and
+\[
+                     h_\ell\ge\min(h,b\ell)
+                \qquad\text{for \emph{every} }\ell\ge1.
+\]
+This holds over any field for arbitrary linear operations.
+Given the initial tuple, the replacement takes polynomially many
+field operations and zero tests.
+\end{theorem}
+\begin{proof}
+For $h\le b$ take a spanning list. Otherwise replace redundant
+initial rows by independent elements of the eventual span until
+their span $S$ has dimension $b$. Let
+\[
+ D_j=\sum_{|w|<j} S X_w,\quad h_j=\dim D_j,\quad
+ G_s=D_{s+1}/D_s,\quad d_s=\dim G_s .
+\]
+Take the first failing window $t$. Then $t\ge2$,
+$d_{t-1}<b$, and $d_t>0$ by absence of stagnation.
+For $0\le s\le t-2$ put $c_s=h_{s+1}-b(s+1)\ge0$.
+Since $h_s\ge bs$ we have $d_s\le b+c_s$.
+
+For $0\ne f\in S^*$ let $q_s(f)$ be the codimension in $G_s$
+of the images of all length-$s$ words on $\ker f$.
+Two properties will let us change just one row.
+\begin{enumerate}
+\item For independent $f_1,\dots,f_m$ the sum of $q_s(f_i)$
+is at most $d_s$. Indeed $G_s^*$ embeds in the direct sum of
+copies of $S^*$ indexed by the words of length $s$. The
+annihilator counted by $q_s(f_i)$ has each component in $k f_i$.
+These subspaces are in direct sum.
+\item If $q_s(f)=0$ then $q_{s+1}(f)=0$. Append a letter to
+each expression modulo $D_s$. The remainders land in $D_{s+1}$.
+\end{enumerate}
+In any fixed dual basis there is an $f$ with
+\begin{equation}\label{choice}
+ q_{t-1}(f)=0,\qquad q_s(f)\le1+c_s\quad(0\le s\le t-2).
+\end{equation}
+Indeed mark every basis member violating the last-grade
+condition. Fewer than $b$ are marked by the first property.
+Then descend in $s$, marking the violations at each grade.
+If all $b$ are first marked at stage $s$, each previously marked
+member costs at least one in $q_s$ by the second property.
+A newly marked member costs at least $2+c_s$. This would give
+$d_s\ge b+1+c_s$. Hence an unmarked member remains.
+
+Let $J=\ker f$ and $v\in S$ with $f(v)=1$. The last-grade
+condition propagates to $q_t(f)=0$. Since $d_t>0$, choose
+$u\in J$, a letter $a$ and a word $w$ of length $t-1$ with
+\[
+                         uX_aX_w\notin D_t .
+\]
+Every prefix of this product survives in its own grade, since
+a shortening at any prefix would propagate to the end.
+
+Use a basis of $J$ together with $v+uX_a$ as the new probes.
+The eventual span is unchanged since we retained $u$.
+For $1\le j\le t$ the new observations include the old $D_{j-1}$.
+Indeed one can subtract the translate of $uX_a$ whenever the
+word on $v$ has length at most $j-2$. The rows from $J$ add
+all but $q_{j-1}(f)$ dimensions of grade $j-1$.
+Finally $(v+uX_a)X_{w'}$, with $w'$ the prefix of $w$ of length
+$j-1$, lies outside the old $D_j$. Therefore
+\[
+                   h'_j\ge h_j-q_{j-1}(f)+1 .
+\]
+By \eqref{choice} all earlier targets are preserved and $h_t$
+increases. This includes preservation of independence at $j=1$.
+
+Repeat at the first failing window. That window never decreases
+and its rank strictly increases while it stays fixed. It suffices
+to check up to $\lceil h/b\rceil$. All spaces of exact word
+length can be computed by repeatedly taking the sum of the
+one-letter images of the preceding space. Thus one can test the
+$b$ basis directions in \eqref{choice} by linear algebra. Likewise
+test basis vectors $u$ of $J$ and single letters $a$ by propagating
+$k uX_a$ another $t-1$ times and testing containment in $D_t$.
+No word enumeration is required. The number of iterations is
+at most $h\lceil h/b\rceil$.
+\end{proof}
+
+In particular if the socle fits, a single calibration of the
+local module works at the optimal worst deadline and also at
+every earlier universal target. The input to the algorithm is a
+tuple generating the required eventual record. Finding the
+largest possible such record on an arbitrary module is a separate
+optimization problem.
+
+\heading{Restricted inputs and stable measurements}
+
+Let $X\subset\R^n$ be compact semialgebraic with at least two
+points. Let $Z$ be the closure on the unit sphere of all
+normalized differences of distinct points of $X$, and $s=\dim Z$.
+This closure includes limiting tangent directions, as in the
+secant and tangent test of \cite{stable}. Write $T_\ell$ for the
+linear map collecting all $b$ readings on words of length below
+$\ell$. Use $T_n$ for the eventual kernel.
+
+\begin{proposition}\label{stable}
+If $b\ell>s$, almost every tuple of probes satisfies
+\[
+              Z\cap\ker T_\ell=Z\cap\ker T_n .
+\]
+In particular, if the full experiment is generically bi-Lipschitz
+on $X$, so is this window. If $d_\ell(z)\ge L$ throughout $Z$ and
+$bL>s$, independent standard Gaussian probes satisfy
+\[
+ \Pr\big\{\min_{z\in Z}\|T_\ell z\|\le\epsilon\big\}
+                     =O(\epsilon^{bL-s})\qquad(0<\epsilon<1).
+\]
+The exponent and the strict dimension threshold are sharp.
+\end{proposition}
+\begin{proof}
+A direction missed now but detected later has $d_\ell(z)\ge\ell$,
+so it imposes at least $b\ell$ linear constraints on the probes.
+Stratify by nonzero minors as in Lemma~\ref{flag}. The exceptional
+incidence projects to a set of dimension at most $bn+s-b\ell$.
+Compactness makes disjointness from $Z$ equivalent to a positive
+lower Lipschitz bound.
+
+For the probability estimate use the net argument of
+\cite[\S5]{stable}. The maps from the probes to $T_\ell z$ vary
+Lipschitzly and have their $bL$th singular value uniformly bounded
+below by compactness. The compact semialgebraic set $Z$ has an
+$\epsilon$-net of size $O(\epsilon^{-s})$. On the shell where
+the norm of the tuple lies between $j$ and $j+1$, some net
+point must have image of norm at most $C(j+1)\epsilon$.
+The Gaussian density there is bounded by $C'e^{-j^2/4}$ times
+a Gaussian density of covariance $2I$. At each net point the
+latter law gives probability $O(((j+1)\epsilon)^{bL})$ by
+projection on $bL$ singular directions. Sum over the net and
+then the shells.
+
+For sharpness take $s+1$ chains of length $\ell=L$ with one
+shift operation. Take $X$ to be the unit ball in the subspace
+of their heads. The measurement matrix there has $bL$ rows and
+$s+1$ columns of independent standard Gaussians. For $bL\le s$
+injection is impossible. Otherwise the last column falls within
+$\epsilon$ of the span of the first $s$ with probability of order
+$\epsilon^{bL-s}$, which forces a singular value at most
+$\epsilon$. Extending the chains until there are enough rows
+makes eventual injection possible also in the first case.
+\end{proof}
+
+\heading{Can one row per probe and date suffice?}
+
+The preceding guarantees allow all branches. A more restrictive
+question asks for just one word row from each probe at each date.
+Write $s_i$ for the balanced sizes in Theorem~\ref{mixed}. In slot
+$(i,k)$ with $1\le k\le s_i$, select one row $\lambda_i X_w$
+with $|w|<k$. Can the $h$ selected rows be independent?
+
+For fixed probes the exact criterion is
+\begin{equation}\label{rado}
+    \dim\sum_i B_{j_i}(\lambda_i)\ge\sum_i j_i
+              \qquad (0\le j_i\le s_i).
+\end{equation}
+Indeed for a set of slots the available union is unchanged by
+including all earlier slots for each probe. Apply the independent
+representatives theorem \cite{rado} to the sets of actual rows.
+For completeness, if a proper nonempty collection is tight, solve
+it by induction and quotient by its span to solve the rest. The
+inequalities descend by adjoining the tight collection. If no
+proper nonempty collection is tight, choose any nonzero row for
+one slot and quotient by its line. All other inequalities had at
+least one dimension to spare. A single slot starts the induction.
+
+\begin{proposition}\label{two}
+Such a choice is possible for two probes over every field.
+It is also possible for any number of probes if $h\le 2b$.
+\end{proposition}
+\begin{proof}
+Take $S$ from Theorem~\ref{simultaneous} and keep its notation.
+If $h\le b$ there is nothing to prove. For $b=2$ put
+$s=\lceil h/2\rceil$. Call a line $L\subset S$ bad if for some
+$0\le j<i\le s$,
+\[
+           U=D_j+B_i(L),\qquad \dim U<i+j,
+\]
+where $B_i(L)$ uses any generator of $L$. Since $i+j\le h$,
+two independent lines which are not bad give \eqref{rado}.
+For equal lengths use Theorem~\ref{simultaneous} directly.
+
+Every word of length $i-1$ on a bad line lands in $D_{i-1}$.
+Otherwise its prefixes of lengths $j,\ldots,i-1$ give $i-j$
+independent rows modulo $D_j$, already of dimension at least
+$2j$. The shortening persists at all higher grades. For every
+other line $L'$ it gives
+\[
+                     D_n=D_{i-1}+B_n(L')\quad(n\ge i-1).
+\]
+Indeed a long word on $L$ shortens to words on the two lines by
+replacing its prefix of length $i-1$. Repeat for terms still on $L$.
+
+If two distinct lines are bad with data $(i_a,j_a,U_a)$ for
+$a=1,2$, this identity for the smaller $i_a$ gives
+$U_1+U_2=D_{\max(i_1,i_2)}$ of dimension at least $i_1+i_2-1$.
+Suppose $j_1\le j_2$. Some length-$j_2$ word on $L_1$ survives
+modulo $D_{j_2}$, since otherwise shortening there gives
+$U_2=D_{i_2}$, impossible. Hence $j_2<i_1-1$. The intersection
+contains $D_{j_1}+B_{j_2}(L_1)$, of dimension at least $j_1+j_2$
+by surviving prefixes. Adding the dimensions contradicts the
+two strict deficits. At most one line is bad, so two independent
+good lines exist even over $\F_2$.
+
+Now let $b<h\le2b$. Choose $h-b$ single-letter images $u_iX_{a_i}$
+with $u_i\in S$, independent modulo $S$. If an input $u_i$
+is redundant, take $z\in S$ outside the span of all these
+inputs. Both $z$ and $z+u_i$ are outside that span. At least
+one of their images under $X_{a_i}$ preserves independence
+modulo $S$ since their difference does. This change increases
+the input rank. Repeat and complete the independent inputs to
+a basis of $S$.
+\end{proof}
+
+\newpage
+\begin{proposition}[Exact dates can fail]\label{exactdates}
+For four probes over $\F_2$ there are jointly nilpotent operations
+in dimension sixteen with full recovery in window four, for which
+one word of each \emph{exact} length $0,1,2,3$ per probe never
+suffices. In particular the probes cannot each follow just one
+trajectory at these four dates.
+\end{proposition}
+\begin{proof}
+Use four successive grades of dimension four in the row space,
+each with two active and two inactive coordinates. Enumerate the
+three nonzero forms on $\F_2^2$ as $f_1,f_2,f_3$. From grade
+$d-1$ to $d$, $1\le d\le3$, use three letters. One copies
+the active pair $v$ to the next active pair. Each of the others
+puts $f_d(v)$ into a different inactive coordinate. All unused
+actions are zero. The first grade generates all grades and attains
+the simultaneous rank guarantee with equality.
+
+Rows of exact length $d$ have no components below grade $d$.
+For independence, each diagonal block of four rows in grade
+$d$ must be nonsingular. The four initial active pairs must
+therefore be nonzero. Two coincide, and some $f_d$ kills their
+common value. At that grade the two corresponding rows project
+into the same active line, a contradiction. This applies also
+when the initial probes have arbitrary later components.
+
+If all probes lie in the first grade, even the flexible slots
+of \eqref{rado} fail. Every row is pure-grade and four in each
+grade would be necessary. The sum of the required lengths
+then equals the sum of their upper bounds. This forces exact
+lengths. Allowing arbitrary later components together with
+flexible slots is a different problem.
+\end{proof}
+
+\paragraph{Reproducible checks.}
+In the \texttt{checks} folder, \texttt{balance\_probes.py} implements
+the exchanges in Theorem~\ref{simultaneous} over prime fields.
+Its regression set includes individual steps of a path assigned to
+different letters. The program tests the entire eventual row space
+and every earlier deadline at each exchange. The file
+\texttt{probe\_checks.py} counts probe tuples by their row spaces
+and compares both sides of the incidence identity.
+The independent count in \texttt{field\_deviations.py} also uses
+literal words. The file \texttt{branch\_profiles.py} checks
+Theorem~\ref{profiles}, including the distinction between one
+available row and $b$ available rows per list and step. In the code
+the first array entry is the initial reading. Index $t$ corresponds
+to window $t+1$.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{universal} Jason Gray mathematics programme,
+\emph{How much of a finite module do generic probes recover?}, \texttt{universal-probes.tex},
+Theorem 1.1 and the rank descent argument.
+\bibitem{control} J.~J.~Loiseau and P.~Zagalak,
+\href{https://www.kybernetika.cz/content/1993/6/583/paper.pdf}
+{On various interpretations of the Rosenbrock theorem},
+\emph{Kybernetika} 29 (1993), 583--592.
+\bibitem{stable} Jason Gray mathematics programme,
+\emph{When a shared polynomial sensor embeds every state},
+\texttt{../dynamical-recovery/stability.md}, Sections 3 and 5.
+\bibitem{rado} R.~Rado, A theorem on independence relations,
+\emph{Quarterly Journal of Mathematics} os-13 (1942), 83--89.
+\end{thebibliography}
+\end{document}
