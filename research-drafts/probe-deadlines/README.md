@@ -13,3 +13,7 @@ The model observes every word of length less than a window ℓ after each of b f
 - The cited older stability comparison [shared polynomial sensor](dependencies/stability.md) and its [generic-state precursor](dependencies/blocks.md) are preserved as exact written sources from the same snapshot; these are separate semialgebraic/algebraic models, not claims of universal nonlinear reconstruction.
 
 Four supplied checkers freshly passed using the original source with only in-memory loading for imports. The result remains a research draft; no specialist independent proof audit, priority search, new Lean proof or fresh typeset rebuild is claimed.
+
+## New continuation — 26 December 2026 UTC
+
+[Flexible word slots](flexible-slots-2026-12-26/README.md): one actual word per slot, short-lift extensions keeping earlier probes fixed, and balanced budgets through h≤(q+1)b+2.

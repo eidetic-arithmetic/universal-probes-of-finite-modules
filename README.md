@@ -53,3 +53,7 @@ pdflatex -interaction=nonstopmode -halt-on-error Universal-Probes-of-Finite-Modu
 Code and Lean formalization are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Part of the Eidetic Arithmetic release program.
+
+## Additional dated research continuation(s) — 26 December 2026 UTC
+
+- [Flexible word slots](research-drafts/probe-deadlines/flexible-slots-2026-12-26/README.md): sharpened word-budget extension and balanced field-dependent range. Two exact finite scripts passed.
